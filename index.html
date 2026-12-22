@@ -792,6 +792,9 @@ function apply(root){
   document.querySelectorAll("[data-lang-btn]").forEach(function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-lang-btn") === lang ? "true" : "false");
   });
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    a.setAttribute("href", lang === "en" ? "https://www.naffy.io/reset14/reset-14-en" : "https://www.naffy.io/reset14/reset-14");
+  });
   applying = false;
 }
 function setLang(next, save){
