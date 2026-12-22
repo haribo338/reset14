@@ -209,6 +209,10 @@ details p{color:var(--muted);padding:0 0 18px;font-size:.97rem}
 .final{text-align:center}
 .final .cta{max-width:32rem;margin:26px auto 0}
 footer{padding:8px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
+.legal-links{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;margin-top:14px}
+.legal-links a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px;
+  padding:10px 4px;min-height:44px;display:inline-flex;align-items:center}
+.legal-links a:hover{filter:brightness(1.15)}
 
 /* STICKY BAR */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--dark) 94%, transparent);
@@ -585,7 +589,13 @@ footer{padding:8px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
 </main>
 
 <footer>
-  <div class="wrap">RESET 14 · pakiet PDF · przedsprzedaż do 31 grudnia 2026 · start programu 4 stycznia 2027</div>
+  <div class="wrap">
+    <p>RESET 14 · pakiet PDF · przedsprzedaż do 31 grudnia 2026 · start programu 4 stycznia 2027</p>
+    <nav class="legal-links" aria-label="Dokumenty prawne">
+      <a href="https://www.naffy.io/adrzej-piskutas/terms" target="_blank" rel="noopener noreferrer">Regulamin sprzedaży</a>
+      <a href="https://www.naffy.io/adrzej-piskutas/privacy" target="_blank" rel="noopener noreferrer">Polityka prywatności</a>
+    </nav>
+  </div>
 </footer>
 
 <div class="sticky">
