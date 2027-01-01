@@ -723,9 +723,8 @@ function translateText(node){
   var current = node.nodeValue, trimmed = current.trim();
   if(parent.hasAttribute("data-price")){
     var base = trimmed.replace(/\s*\(approx\. €\d+\)/,"");
-    if(lang === "en" && parent.classList.contains("price")){
-      node.nodeValue = base + " (approx. €19)";
-    } else { node.nodeValue = base; }
+    var nextPrice = (lang === "en" && parent.classList.contains("price")) ? base + " (approx. €19)" : base;
+    if(node.nodeValue !== nextPrice) node.nodeValue = nextPrice;
     return;
   }
   if(!trimmed) return;
@@ -735,9 +734,10 @@ function translateText(node){
     if(EN[key]){
       if(key === trimmed) originals.set(node, current);
       var lead = current.match(/^\s*/)[0], tail = current.match(/\s*$/)[0];
-      node.nodeValue = lead + EN[key] + tail;
+      var nextText = lead + EN[key] + tail;
+      if(node.nodeValue !== nextText) node.nodeValue = nextText;
     }
-  } else {
+  } else if(node.nodeValue !== originals.get(node)) {
     node.nodeValue = originals.get(node);
   }
 }
